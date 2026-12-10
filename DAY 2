@@ -102,3 +102,125 @@ lass Solution {
       return sum;
     }
 }
+
+128. LONGEST CONSECUTIVE SEQUENCE
+Brute 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int longest = 0;
+        for(int i = 0; i < nums.length; i++) {
+            int current = nums[i];
+            int length = 1;
+
+            while(true){
+                boolean found = false;
+                for(int j = 0; j < nums.length; j++){
+                    if(nums[j] == current + 1){
+                        found = true;
+                        break;
+                    }
+                }
+                if(found){
+                    current++;
+                    length++;
+                } else {
+                    break;
+                }
+            }
+            longest = Math.max(longest, length);
+        }
+        return longest;
+    }
+}
+
+Better 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        Arrays.sort(nums);
+        int length = 1;
+        int longest = 1;
+
+        for(int i = 1; i < nums.length; i++) {
+            if(nums[i] == nums[ i - 1]){
+                continue;
+            }
+            if(nums[i] == nums[i - 1] + 1){
+                length++;
+            } else {
+                length = 1;
+            }
+            longest = Math.max(length, longest);
+        }
+        return longest;
+    }
+}
+
+Optimal 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n = nums.length;
+        if(n == 0) return 0;
+        Set<Integer> set = new HashSet<>();
+        int longest = 1;
+        for(int i = 0; i < nums.length; i++) {
+            set.add(nums[i]);
+        } 
+        for(int it : set) {
+            if(!set.contains(it - 1)) {
+                int x = it;
+                int length = 1;
+
+                while(set.contains(x + 1)){
+                    x = x + 1;
+                    length++;
+                } 
+                longest = Math.max(longest, length);
+            }
+            
+        }
+        return longest;
+    }
+}
+
+242.ANAGRAM
+
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        int n = s.length();
+        char []s1 = s.toCharArray();
+        char []s2 = t.toCharArray();
+        Arrays.sort(s1);
+        Arrays.sort(s2);
+        if(Arrays.equals(s1,s2)){
+            return true;
+        }
+        else{
+            return false;
+        }
+
+    }
+}
+
+or
+
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        int []freq = new int[26];
+        if(s.length()!=t.length()){
+          return false;
+        }
+
+        for(int i = 0;i<s.length();i++){
+            freq[s.charAt(i)-'a']++;
+            freq[t.charAt(i)-'a']--;
+        }
+
+        for(int i = 0; i<freq.length;i++){
+            if(freq[i]!=0){
+                return false;
+            }
+            
+        }
+       return true;
+    }
+}
