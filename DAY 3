@@ -1,0 +1,125 @@
+796. ROTATE STRINGS
+  class Solution {
+    public boolean rotateString(String s, String goal) {
+        int n = s.length();
+        if(s.length()!=goal.length()){
+            return false;
+        }
+
+        for(int i = 0; i<n; i++){
+            String rotated = s.substring(i+1) + s.substring(0,i+1);
+
+            if(rotated.equals(goal)){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+392. IS SUBSEQUENCE
+
+class Solution {
+   public boolean isSubsequence(String s, String t) {
+        int n = s.length();
+        int m = t.length();
+        int i = 0;
+        int j = 0;
+       
+        while( i < n && j < m ){
+          if(s.charAt(i)==t.charAt(j)){
+            i++;
+          }
+         j++;
+      }
+      return i==s.length();
+    }
+}
+
+206. REVERSE LINKED LIST
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode prev =  null;
+        ListNode curr = head;
+       
+
+        while(curr!=null){
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+      return prev;
+    }
+}
+876. MIDDLE OF LINKED LIST
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode s = head;
+        ListNode f = head;
+
+        while(f!=null && f.next!=null){
+            s=s.next;
+            f=f.next.next;
+        }
+
+        return s;
+    }
+}
+
+141 . CYCLIC LINKED LISTS
+
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+       ListNode s = head;
+       ListNode f = head;
+
+
+       while(f!=null && f.next!=null){
+        s=s.next;
+        f=f.next.next;
+
+
+        if(s==f){
+            return true;
+        }
+       }
+      return false;
+    }
+}
+
+142. LINKED LISTS II
+
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        ListNode s = head;
+        ListNode f = head;
+
+
+        while(f!=null && f.next!=null){
+           s= s.next;
+           f=f.next.next;
+            if(s==f){
+                s=head;
+                while(f!=s){
+                    s=s.next;
+                    f=f.next;
+                }
+                return s;
+            }
+        }
+        return null;
+    }
+}
+
+
