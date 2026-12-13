@@ -1,0 +1,235 @@
+19. REMOVE NTH NODE FROM LINKED LIST END
+
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode slow = dummy;
+        ListNode fast = dummy;
+
+
+        for(int i = 0; i <=n; i++){
+            fast = fast.next;
+        }
+
+
+        while(fast!=null){
+            slow = slow.next;
+            fast = fast.next;
+        }
+
+
+        slow.next = slow.next.next;
+        return dummy.next;
+    }
+}
+
+21. MERGING TWO SORTED LINKED LISTS
+
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode temp1 = list1;
+        ListNode temp2 = list2;
+
+
+        ListNode dummy = new ListNode(0);
+        dummy.next = null;
+        ListNode curr = dummy;
+
+
+        while(temp1!=null && temp2!=null ){
+
+
+            if(temp1.val>temp2.val){
+                curr.next = temp2;
+                temp2 = temp2.next;
+                curr = curr.next;
+            }
+
+
+            else {
+                curr.next = temp1;
+                temp1 = temp1.next;
+                curr = curr.next;
+            }
+        }
+
+
+        if(temp1!=null){
+            curr.next = temp1;
+            temp1 = temp1.next;
+            curr = curr.next;
+        }
+
+
+        if(temp2!=null){
+            curr.next = temp2;
+            temp2 = temp2.next;
+            curr = curr.next;
+        }
+
+
+        return dummy.next;
+
+
+    }
+}
+
+92. REVERSE LINKED LIST II
+
+class Solution {
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode prevL = dummy;
+        ListNode curr = head;
+       
+
+
+        for(int i = 0; i < left - 1; i++){
+          prevL = prevL.next;
+          curr = curr.next;
+        }
+        ListNode subListHead = curr;
+        ListNode prev = null;
+
+
+        for( int i = 0; i < right - left + 1; i++){
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+
+        prevL.next = prev;
+        subListHead.next = curr;
+
+
+        return dummy.next;
+    }
+}
+82. REMOVE DUPLICATES
+
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+
+        ListNode curr = head;
+        ListNode prev = dummy;
+
+        while(curr != null) {
+
+            if(curr.next != null && curr.val == curr.next.val) {
+
+                while(curr.next != null && curr.val == curr.next.val) {
+                    curr = curr.next;
+                }
+
+                prev.next = curr.next;
+                curr = curr.next;
+            }
+
+            else {
+                prev = curr;
+                curr = curr.next;
+            }
+        }
+
+        return dummy.next;
+    }
+}
+
+20. VALID PARENTHESIS
+
+import java.util.*;
+
+class Solution {
+    public boolean isValid(String s) {
+        Stack<Character> st = new Stack<>();
+
+        for(char c : s.toCharArray()) {
+
+            if(c == '(') {
+                st.push(')');
+            }
+            else if(c == '[') {
+                st.push(']');
+            }
+            else if(c == '{') {
+                st.push('}');
+            }
+            else {
+                if(st.isEmpty() || st.pop() != c) {
+                    return false;
+                }
+            }
+        }
+
+        return st.isEmpty();
+    }
+}
+
+GFG NEXT GREATER ELEMENT
+
+
+        class Solution {
+            public ArrayList<Integer> nextLargerElement(int[] arr) {
+                ArrayList<Integer> ans = new ArrayList<>();
+                int  n = arr.length;
+                Stack<Integer> st = new Stack<>();
+
+                for(int i = 0; i < n; i++){
+                    ans.add(-1);
+                }
+
+                for(int i = n-1; i>=0; i--){
+
+                while(!st.isEmpty() && st.peek() <= arr[i]){
+                    st.pop();
+                }
+
+                if(!st.isEmpty()){
+                    ans.set(i,st.peek());
+                }
+
+                st.push(arr[i]);
+                }       
+               
+                 return ans;
+            }
+        }
+        
+
+REMOVING DUPLICATES IN STRING
+
+class Solution {
+    public String removeDuplicates(String s) {
+        Stack<Character> st = new Stack<>();
+        int i = s.length();
+
+
+        for(char c : s.toCharArray()){
+          if(!st.isEmpty() && st.peek()==c){
+            st.pop();
+          }
+
+
+          else{
+            st.push(c);
+          }
+        }
+        StringBuilder result = new StringBuilder();
+        while(!st.isEmpty()){
+            result.append(st.pop());
+        }
+
+
+        return result.reverse().toString();
+
+
+    }
+}
+
+
