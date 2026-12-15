@@ -1,0 +1,101 @@
+150 EVALUATE REVERSEE POLISH NOTATION
+
+lass Solution {
+    public int evalRPN(String[] tokens) {
+        int n = tokens.length;
+        Stack<Integer> st = new Stack<>();
+
+
+      for(int i = 0; i < n; i++){
+        String ch = tokens[i];
+
+
+         if( !ch.equals("+") && !ch.equals("-") && !ch.equals("*") && !ch.equals("/")){
+            st.push(Integer.parseInt(ch));
+        }
+
+
+        else {
+             int num2 = st.pop();
+             int num1 = st.pop();
+
+
+            if(ch.equals("+")){
+                st.push(num1+num2);
+            }
+
+
+            else if(ch.equals("-")){
+                st.push(num1 - num2);
+            }
+
+
+            else  if(ch.equals("*")){
+                st.push(num1*num2);
+            }
+
+
+            else{
+                st.push(num1/num2);
+            }
+        }
+         
+        }
+
+
+        return st.pop();
+      }
+
+
+    }
+
+739 DAILY TEMPERATURES
+
+class Solution {
+    public int[] dailyTemperatures(int[] temperatures) {
+        int n = temperatures.length;
+        int []result = new int[n];
+
+
+        Stack<Integer> st = new Stack<>();
+
+
+        for(int i = n - 1; i >= 0; i--){
+            while(!st.isEmpty() && temperatures[i] >= temperatures[st.peek()]){
+                st.pop();
+           
+            }
+             if(!st.isEmpty()){
+               result[i] = st.peek() - i;
+               
+            }
+            st.push(i);
+            }
+           
+       return result;
+       
+        }
+    }
+
+509 FIBONACCI SERIES
+
+class Solution {
+    public int fib(int n) {
+       
+        if(n==0){
+           return 0;
+        }    
+
+
+        else if(n==1 || n==2){
+            return 1;
+        }
+
+
+        return fib(n-1) + fib(n-2);
+
+
+   
+    }
+}
+
