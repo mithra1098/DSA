@@ -1,0 +1,172 @@
+70 CLIMBING STAIRS
+
+OPTIMAL:
+class Solution {
+    public int climbStairs(int n) {
+
+
+        if(n <= 1) {
+            return 1;
+        }
+
+
+        int a = 1;
+        int b = 1;
+
+
+        for(int i = 2; i <= n; i++) {
+            int c = a + b;
+            a = b;
+            b = c;
+        }
+
+
+        return b;
+    }
+}
+
+Using recursion but not optimal
+
+class Solution {
+    public int climbStairs(int n) {
+        if(n==0 || n==1){
+            return 1;
+        }
+
+
+       
+      return climbStairs(n-1) + climbStairs(n-2);
+
+
+    }
+}
+
+GFG NO CONSECUTIVE 1s
+
+class Solution {
+    int countStrings(int n) {
+        if(n==0){
+            return 1;
+        }
+        
+        if(n==1){
+            return 2;
+        }
+        
+        if(n==2){
+            return 3;
+        }
+        
+        return countStrings(n-1) + countStrings(n-2);
+        
+    }
+}
+
+
+GFG WAYS TO TILE A FLOOR
+
+class Solution {
+    public int numberOfWays(int n) {
+       
+        if(n <= 1){
+            return 1;
+        }
+        else if(n==2){
+            return 2;
+        }
+        
+        
+           return    numberOfWays(n-2) + numberOfWays(n-1);
+        
+    }
+}
+
+1137 -  TRIBONACCI - USING RECURSION
+
+class Solution {
+    public int tribonacci(int n) {
+        if(n<=0){
+            return 0;
+         }
+
+
+         else if(n==1 || n==2){
+            return 1;
+         }
+
+
+         
+         return tribonacci (n-1) + tribonacci(n-2) + tribonacci(n-3);
+    }
+}
+
+GFG COUNT FRIENDS PAIRINGS
+
+class Solution {
+    public int countFriendsPairings(int n) {
+        if(n<=1){
+            return 1;
+        }
+        
+        else if(n==2){
+            return 2;
+        }
+        
+        return countFriendsPairings(n-1) + countFriendsPairings(n-2)*(n-1);
+        
+    }
+}
+
+
+198. HOUSE ROBBER
+
+class Solution {
+    public int rob(int[] nums) {
+       
+        return robFrom(nums , 0);
+}
+
+
+public int robFrom(int []nums, int index){
+
+
+    if(index>= nums.length){
+        return 0;
+    }
+
+
+    int pick = nums[index] + robFrom(nums,index + 2);
+    int notPick = robFrom(nums,index + 1);
+
+
+    return Math.max(pick,notPick);
+}
+}
+
+746 MIN COST CLIMBING STAIRS
+
+class Solution {
+    public int minCostClimbingStairs(int[] cost) {
+        int n = cost.length;
+         return Math.min(minCost(cost,n-1),minCost(cost,n-2));
+    }
+
+
+    private int minCost(int[] cost, int n){
+
+
+        if(n==0){
+            return cost[0];
+        }
+
+
+        if(n == 1 ){
+            return cost[1];
+        }
+
+
+        return cost[n] + Math.min(minCost(cost,n-1),minCost(cost,n-2));
+    }
+}
+
+
