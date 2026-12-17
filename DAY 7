@@ -101,3 +101,31 @@ class Solution {
 }
 
 }
+
+Rat in a Maze 
+Find if it reaches to the End or not (return True/False)
+public class Main
+{
+    public static boolean ratInMaze(int[][] maze, int n, int m, int row, int col) {
+        // blocked cells 
+        if(row >= n || col >= m || maze[row][col] == 1){
+            return false;
+        }
+        // base condition 
+        if(row == n - 1 && col == m - 1){
+            return true;
+        }
+        // moving right / down
+        return ratInMaze(maze, n, m, row, col + 1) || ratInMaze(maze, n, m, row + 1, col);
+    }
+    
+	public static void main(String[] args) {
+		int[][] maze = {
+		    {0,0,0,0},
+		    {0,1,0,0},
+		    {0,1,1,0},
+		    {0,0,0,1}
+		};
+		System.out.println(ratInMaze(maze, maze.length, maze[0].length, 0,0));
+	}
+}
