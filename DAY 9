@@ -30,3 +30,116 @@ class Solution {
 }
 
 
+547. NUMBER OF PROVINCES
+
+class Solution {
+    public int findCircleNum(int[][] isConnected) {
+        int V= isConnected.length;
+        boolean []visited = new boolean[V];
+        int count = 0;
+
+
+        for(int i = 0; i < V; i++){
+            if(!visited[i]){
+                count++;
+                dfs(visited, i, isConnected);
+            }
+        }
+        return count;
+    }
+
+
+    public static void dfs(boolean []visited, int index, int [][]isConnected){
+        visited[index]=true;
+        for(int i = 0; i < isConnected.length; i++){
+            if(isConnected[index][i]==1 && !visited[i]){
+                dfs(visited, i, isConnected);
+            }
+        }
+    }
+}
+
+OR 
+
+class Solution {
+    public int findCircleNum(int[][] isConnected) {
+      int V= isConnected.length;
+       List<Integer>[] adj = new ArrayList[V];
+       
+       
+        for(int i = 0; i < V;i++){
+            adj[i] = new ArrayList<>();
+        }
+        for(int i = 0; i < V; i++){
+            for(int j = 0;j < V;j++){
+                if(isConnected[i][j]==1 && i!=j){
+                   adj[i].add(j);
+                }
+            }
+        }
+
+        boolean []visited = new boolean[V];
+        int count = 0;
+
+
+        for(int i = 0; i < V; i++){
+            if(!visited[i]){
+                count++;
+                dfs(visited, i, adj);
+            }
+        }
+        return count;
+    }
+
+
+    public static void dfs(boolean []visited, int index,List<Integer>[] adj){
+        visited[index]=true;
+        for(int adjNode : adj[index]){
+            if(!visited[adjNode]){
+                dfs(visited, adjNode, adj);
+            }
+        }
+    }
+}
+
+
+200. NUMBER OF ISLANDS
+
+class Solution {
+    public int numIslands(char[][] grid) {
+     
+      int rows = grid.length;
+      int col = grid[0].length;
+       
+        int count = 0;
+        for(int i = 0; i < rows; i++){
+            for(int j = 0;j < col;j++){
+                if(grid[i][j]=='1'){
+                   dfs(grid, i, j);
+                   count++;
+                }
+            }
+        }
+
+
+        return count;
+    }
+
+    public static void dfs(char[][] grid, int i, int j){
+        if(i < 0 || j < 0 || i >=grid.length || j >=grid[0].length || grid[i][j]!= '1'){
+            return;
+        }
+
+
+        grid[i][j] = '*';
+
+
+        dfs(grid, i + 1, j);
+        dfs(grid, i - 1, j);
+        dfs(grid, i, j - 1);
+        dfs(grid, i, j + 1);
+    }
+}
+
+
+
