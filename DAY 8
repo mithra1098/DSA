@@ -264,6 +264,37 @@ class Solution {
         }
        
         return hasPathSum(root.left, targetSum) || hasPathSum(root.right, targetSum);
+}
+
+GFG DFS OF GRAPH
+
+class Solution {
+    public ArrayList<Integer> dfs(ArrayList<ArrayList<Integer>> adj) {
+        
+        int n = adj.size();
+        boolean []visited = new boolean[n];
+        ArrayList<Integer> ans = new ArrayList<>();
+        traverse(visited, ans, adj, 0);
+        return ans;
+        
+    }
+    
+    public static void traverse(boolean []visited, ArrayList<Integer> ans, 
+                                ArrayList<ArrayList<Integer>> adj, int node ){
+                                    
+                                    visited[node] = true;
+                                    ans.add(node);
+                                    
+                                    for(int it : adj.get(node)){
+                                        if(!visited[it]){
+                                            traverse(visited,ans, adj, it);
+                                        }
+                                    }
+                                    
+                                }
+                                
+ 
+}
 
 
    
